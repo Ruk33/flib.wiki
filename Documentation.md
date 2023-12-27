@@ -8,7 +8,7 @@ i'll simply get rid of it in favor of just math.h.
 
 ## text api
 
-### `size_t letters(char *src);`
+### `size_t letters(char *src);` [source code](https://github.com/Ruk33/flib/blob/master/text.c#L68)
 > count letters from src (utf8)
 ```c
 char buf[256] = "𥹷ꌘ";
