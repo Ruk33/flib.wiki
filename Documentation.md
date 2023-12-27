@@ -1,3 +1,4 @@
+# flib
 flib contains simple functions that i usually need when writing c code.
 
 these include basic vector math (distance between points, angle, etc.) and string manipulation.
