@@ -8,21 +8,21 @@ i'll simply get rid of it in favor of just math.h.
 
 ## text api
 
-### size_t letters(char *src);
+### `size_t letters(char *src);`
 > count letters from src (utf8)
 ```c
 char buf[256] = "𥹷ꌘ";
 letters(buf) // => 2
 ```
 
-### size_t bytes(char *src);
+### `size_t bytes(char *src);`
 > count bytes used by src including null terminator.
 ```c
 char buf[256] = "𥹷ꌘ";
 bytes(buf) // => 8 (7 from letters + null terminator)
 ```
 
-### unsigned int letter(char *src, char **next);
+### `unsigned int letter(char *src, char **next);`
 > get utf8 letter, and set the pointer to the following
 > letter in next. if there are no more letters, next
 > won't be updated and the result will be 0.
@@ -36,7 +36,7 @@ memcpy(printable_utf8_letter, &utf8_letter, 4);
 printf("letter %s\n", printable_utf8_letter) // => 𥹷, next_letter points to the beginning of ꌘ
 ```
 
-### int begins_withn(char *src, char *what, size_t n);
+### `int begins_withn(char *src, char *what, size_t n);`
 > check if src begins with n bytes from what.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
@@ -44,7 +44,7 @@ begins_withn(buf, "lorem", strlen("lorem")); // -> 1
 begins_withn(buf, "ipsum", strlen("ipsum")); // -> 0
 ```
 
-### int begins_with(char *src, char *what);
+### `int begins_with(char *src, char *what);`
 > check if src begins with what.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
@@ -52,7 +52,7 @@ begins_with(buf, "lorem"); // -> 1
 begins_with(buf, "ipsum"); // -> 0
 ```
 
-### int ends_withn(char *src, char *what, size_t n);
+### `int ends_withn(char *src, char *what, size_t n);`
 > check if src ends with n bytes from what.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
@@ -60,7 +60,7 @@ ends_withn(buf, "amet", strlen("amet")); // -> 1
 ends_withn(buf, "ipsum", strlen("ipsum")); // -> 0
 ```
 
-### int ends_with(char *src, char *what);
+### `int ends_with(char *src, char *what);`
 > check if src ends with what.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
@@ -68,7 +68,7 @@ ends_with(buf, "amet"); // -> 1
 ends_with(buf, "ipsum"); // -> 0
 ```
 
-### int contains(char *src, char *what);
+### `int contains(char *src, char *what);`
 > check if src contains what.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
@@ -76,7 +76,7 @@ contains(buf, "dolor"); // -> 1
 contains(buf, "foo"); // -> 0
 ```
 
-### char *find(char *src, char *what);
+### `char *find(char *src, char *what);`
 > find what in src. null is returned if no match is found.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
@@ -84,7 +84,7 @@ find(buf, "dolor"); // -> "dolor sit..."
 find(buf, "foo"); // -> 0
 ```
 
-### int find_index(char *src, char *what);
+### `int find_index(char *src, char *what);`
 > same as find but instead of returning a pointer, it returns
 > an index (starting from 0) if no match, -1 is returned.
 ```c
@@ -93,7 +93,7 @@ find_index(buf, "ipsum"); // -> 6
 find_index(buf, "foo"); // -> -1
 ```
 
-### char *find_last(char *src, char *what);
+### `char *find_last(char *src, char *what);`
 > find last match of what in src. null is returned
 > if no match is found.
 ```c
@@ -102,7 +102,7 @@ find_last(buf, "lorem"); // -> "lorem dolor ..."
 find_last(buf, "foo"); // -> 0
 ```
 
-### int find_last_index(char *src, char *what);
+### `int find_last_index(char *src, char *what);`
 > same as find_last but returns an index starting from 0.
 > if no match, -1 is returned.
 ```c
@@ -111,7 +111,7 @@ find_last_index(buf, "lorem"); // -> 13
 find_last_index(buf, "foo"); // -> -1
 ```
 
-### char *from(char *src, int n);
+### `char *from(char *src, int n);`
 > get pointer from src + n. n can be negative,
 > for example, "lorem", -3, a pointer to "rem"
 > will be returned.
@@ -121,77 +121,77 @@ from(buf, 6); // -> "ipsum dolor ..."
 from(buf, -4); // -> "amet"
 ```
 
-### void insertn(char *src, char *what, size_t max, int n);
+### `void insertn(char *src, char *what, size_t max, int n);`
 > insert max bytes from what into src at index n.
 ```c
 char buf[256] = "lorem dolor sit amet";
 insertn(buf, "ipsum ", strlen("ipsum "), find_index(buf, "dolor")); // -> "lorem ipsum dolor ..."
 ```
 
-### void insert(char *src, char *what, int n);
+### `void insert(char *src, char *what, int n);`
 > insert what at index n into src.
 ```c
 char buf[256] = "lorem dolor sit amet";
 insert(buf, "ipsum ", find_index(buf, "dolor")); // -> "lorem ipsum dolor ..."
 ```
 
-### void erase_bytes(char *src, int n, size_t bytes);
+### `void erase_bytes(char *src, int n, size_t bytes);`
 > erase bytes amount from src at index n.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
 erase_bytes(buf, 0, 6); // -> "ipsum dolor ..."
 ```
 
-### void erase(char *src, char *what);
+### `void erase(char *src, char *what);`
 > erase what from src.
 ```c
 char buf[256] = "lorem ipsum lorem dolor sit amet";
 erase(buf, "lorem "); // -> "ipsum dolor sit amet"
 ```
 
-### void erase_first(char *src, char *what);
+### `void erase_first(char *src, char *what);`
 > erase only the first match of what from src.
 ```c
 char buf[256] = "lorem ipsum lorem dolor sit amet";
 erase_first(buf, "lorem "); // -> "ipsum lorem dolor..."
 ```
 
-### void erase_last(char *src, char *what);
+### `void erase_last(char *src, char *what);`
 > erase only last match of what from src.
 ```c
 char buf[256] = "lorem ipsum lorem dolor sit amet";
 erase_last(buf, "lorem "); // -> "lorem ipsum dolor..."
 ```
 
-### void replace(char *src, char *original, char *replacement);
+### `void replace(char *src, char *original, char *replacement);`
 > replace original from src with replacement.
 ```c
 char buf[256] = "lorem ipsum lorem dolor sit amet";
 replace(buf, "lorem", "foo"); // -> "foo ipsum foo dolor..."
 ```
 
-### void replace_first(char *src, char *original, char *replacement);
+### `void replace_first(char *src, char *original, char *replacement);`
 > replace only first match of original with replacement from src.
 ```c
 char buf[256] = "lorem ipsum lorem dolor sit amet";
 replace_first(buf, "lorem", "foo"); // -> "foo ipsum lorem dolor..."
 ```
 
-### void replace_last(char *src, char *original, char *replacement);
+### `void replace_last(char *src, char *original, char *replacement);`
 > replace only last match of original with replacement from src.
 ```c
 char buf[256] = "lorem ipsum lorem dolor sit amet";
 replace_last(buf, "lorem", "foo"); // -> "lorem ipsum foo dolor..."
 ```
 
-### int empty(char *src);
+### `int empty(char *src);`
 > check if src is an empty string.
 ```c
 empty(""); // -> 1
 empty("foo"); // -> 0
 ```
 
-### void appendn(char *src, char *what, size_t n);
+### `void appendn(char *src, char *what, size_t n);`
 > append n bytes from what to src.
 ```c
 char buf[256] = "lorem ipsum";
@@ -199,14 +199,14 @@ appendn(buf, " foo", strlen(" foo")); // -> "lorem ipsum foo"
 appendn(buf, ".!", 1); // "lorem ipsum foo.", notice no "!"
 ```
 
-### void append(char *src, char *what);
+### `void append(char *src, char *what);`
 > append what to src.
 ```c
 char buf[256] = "lorem ipsum";
 append(buf, " foo"); // -> "lorem ipsum foo"
 ```
 
-### void prependn(char *src, char *what, size_t n);
+### `void prependn(char *src, char *what, size_t n);`
 > insert n bytes from what at the beginning of src.
 ```c
 char buf[256] = "lorem ipsum";
@@ -214,28 +214,28 @@ prependn(buf, "foo ", strlen("foo ")); // -> "foo lorem ipsum"
 prependn(buf, "!!", 1); // -> "!foo lorem ipsum"
 ```
 
-### void prepend(char *src, char *what);
+### `void prepend(char *src, char *what);`
 > insert what at the beginning of src.
 ```c
 char buf[256] = "lorem ipsum";
 prepend(buf, "foo "); // -> "foo lorem ipsum"
 ```
 
-### void trim(char *src);
+### `void trim(char *src);`
 > remove the beginning and ending white spaces from src.
 ```c
 char buf[256] = "    lorem ipsum      ";
 trim(buf); // -> "lorem ipsum"
 ```
 
-### void substr(char *src, int n, size_t max);
+### `void substr(char *src, int n, size_t max);`
 > update src to be max bytes from index n.
 ```c
 char buf[256] = "lorem ipsum";
 substr(buf, 0, 5); // -> "lorem"
 ```
 
-### void repeat(char *src, char *what, int n, size_t times);
+### `void repeat(char *src, char *what, int n, size_t times);`
 > repeat what times at the index n from src.
 ```c
 char buf[256] = "lorem ipsum";
