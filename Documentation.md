@@ -8,6 +8,10 @@ i'll simply get rid of it in favor of just math.h.
 
 ## text api
 
+- these functions don't allocate memory.
+- the user must ensure that the buffer passed is big enough for the required operation to be performed (for instance, appending text)
+- all strings must be null terminated.
+
 ### `size_t letters(char *src);` [source code](https://github.com/Ruk33/flib/blob/master/text.c#L68)
 > count letters from src (utf8)
 ```c
