@@ -11,6 +11,7 @@ i'll simply get rid of it in favor of just math.h.
 - these functions don't allocate memory.
 - the user must ensure that the buffer passed is big enough for the required operation to be performed (for instance, appending text)
 - all strings must be null terminated.
+- these functions won't check if the text is a valid utf 8.
 
 ## api
 
