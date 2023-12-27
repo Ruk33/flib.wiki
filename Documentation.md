@@ -6,11 +6,13 @@ these include basic vector math (distance between points, angle, etc.) and strin
 i thought about adding a math alternative (and in fact there is a c file for it) but i think
 i'll simply get rid of it in favor of just math.h.
 
-## text api
+## text api notes
 
 - these functions don't allocate memory.
 - the user must ensure that the buffer passed is big enough for the required operation to be performed (for instance, appending text)
 - all strings must be null terminated.
+
+## api
 
 ### `size_t letters(char *src);` [source code](https://github.com/Ruk33/flib/blob/master/text.c#L68)
 > count letters from src (utf8)
