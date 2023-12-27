@@ -12,14 +12,14 @@ i'll simply get rid of it in favor of just math.h.
 > count letters from src (utf8)
 ```c
 char buf[256] = "𥹷ꌘ";
-letters(buf) // => 2
+letters(buf) // -> 2
 ```
 
 ### `size_t bytes(char *src);`
 > count bytes used by src including null terminator.
 ```c
 char buf[256] = "𥹷ꌘ";
-bytes(buf) // => 8 (7 from letters + null terminator)
+bytes(buf) // -> 8 (7 from letters + null terminator)
 ```
 
 ### `unsigned int letter(char *src, char **next);`
@@ -33,11 +33,11 @@ unsigned int utf8_letter = letter(buf, &next_letter);
 // 4 to store the letter + 1 for null terminator.
 char printable_utf8_letter[5] = {0};
 memcpy(printable_utf8_letter, &utf8_letter, 4);
-printf("letter %s\n", printable_utf8_letter) // => 𥹷, next_letter points to the beginning of ꌘ
+printf("letter %s\n", printable_utf8_letter) // -> 𥹷, next_letter points to the beginning of ꌘ
 ```
 
 ### `int begins_withn(char *src, char *what, size_t n);`
-> check if src begins with n bytes from what.
+> check if src begins with n bytes of what.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
 begins_withn(buf, "lorem", strlen("lorem")); // -> 1
@@ -53,7 +53,7 @@ begins_with(buf, "ipsum"); // -> 0
 ```
 
 ### `int ends_withn(char *src, char *what, size_t n);`
-> check if src ends with n bytes from what.
+> check if src ends with n bytes of what.
 ```c
 char buf[256] = "lorem ipsum dolor sit amet";
 ends_withn(buf, "amet", strlen("amet")); // -> 1
@@ -122,14 +122,14 @@ from(buf, -4); // -> "amet"
 ```
 
 ### `void insertn(char *src, char *what, size_t max, int n);`
-> insert max bytes from what into src at index n.
+> insert max bytes of what into src at index n.
 ```c
 char buf[256] = "lorem dolor sit amet";
 insertn(buf, "ipsum ", strlen("ipsum "), find_index(buf, "dolor")); // -> "lorem ipsum dolor ..."
 ```
 
 ### `void insert(char *src, char *what, int n);`
-> insert what at index n into src.
+> insert what into src starting at index n.
 ```c
 char buf[256] = "lorem dolor sit amet";
 insert(buf, "ipsum ", find_index(buf, "dolor")); // -> "lorem ipsum dolor ..."
@@ -222,21 +222,21 @@ prepend(buf, "foo "); // -> "foo lorem ipsum"
 ```
 
 ### `void trim(char *src);`
-> remove the beginning and ending white spaces from src.
+> remove all the white space at the beginning and the end from src.
 ```c
 char buf[256] = "    lorem ipsum      ";
 trim(buf); // -> "lorem ipsum"
 ```
 
 ### `void substr(char *src, int n, size_t max);`
-> update src to be max bytes from index n.
+> update src to be max bytes starting at index n.
 ```c
 char buf[256] = "lorem ipsum";
 substr(buf, 0, 5); // -> "lorem"
 ```
 
 ### `void repeat(char *src, char *what, int n, size_t times);`
-> repeat what times at the index n from src.
+> repeat what times to src starting at index n.
 ```c
 char buf[256] = "lorem ipsum";
 repeat(buf, "foo ", 0, 3); // -> "foo foo foo lorem ..."
