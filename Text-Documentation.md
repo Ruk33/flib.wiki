@@ -1,12 +1,4 @@
-# flib
-flib contains simple functions that i usually need when writing c code.
-
-these include basic vector math (distance between points, angle, etc.) and string manipulation.
-
-i thought about adding a math alternative (and in fact there is a c file for it) but i think
-i'll simply get rid of it in favor of just math.h.
-
-## text api notes
+# text
 
 - these functions don't allocate memory.
 - the user must ensure that the buffer passed is big enough for the required operation to be performed (for instance, appending text)
